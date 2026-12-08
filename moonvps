@@ -1,0 +1,32 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
+BASE_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source "$BASE_DIR/lib/common.sh"
+source "$BASE_DIR/lib/local.sh"
+source "$BASE_DIR/lib/cloud.sh"
+
+mkdir -p "$MOON_DIR/profiles" "$MOON_DIR/backups"
+chmod 700 "$MOON_DIR" "$MOON_DIR/profiles" "$MOON_DIR/backups" 2>/dev/null || true
+
+while true; do
+  clear
+  banner
+  echo -e "${DIM}A Termux local-Linux + SSH cloud manager${RESET}"
+  echo
+  printf "  ${CYAN}1${RESET}  Local Linux environment\n"
+  printf "  ${CYAN}2${RESET}  Cloud servers (SSH)\n"
+  printf "  ${CYAN}3${RESET}  Device dashboard\n"
+  printf "  ${CYAN}4${RESET}  Backup MoonVPS settings\n"
+  printf "  ${CYAN}5${RESET}  24/7 & wake-lock information\n"
+  printf "  ${CYAN}0${RESET}  Exit\n\n"
+  read -rp "  Select: " choice
+  case "$choice" in
+    1) local_menu ;;
+    2) cloud_menu ;;
+    3) device_dashboard; pause ;;
+    4) backup_config ;;
+    5) uptime_info; pause ;;
+    0) echo "MoonVPS closed. Credits: N1GHTU"; exit 0 ;;
+    *) warn "Invalid option."; sleep 1 ;;
+  esac
+done
